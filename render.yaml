@@ -1,0 +1,20 @@
+# The demo of the order service on Render's free plan.
+# Demo mode: demo staff codes, and orders kept in memory. They vanish when the service restarts or sleeps.
+# "plan: free" must stay: without it Render creates a paid instance.
+services:
+  - type: web
+    name: loco-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: orders
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEMO
+        value: "1"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"

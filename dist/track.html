@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الطلب — LOCO</title>
+<meta name="theme-color" content="#0b251c">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b251c'/%3E%3Cg transform='rotate(28 20 20)'%3E%3Cellipse cx='20' cy='20' rx='7.5' ry='11.5' fill='%23e9cf84'/%3E%3Cpath d='M20 9c-4 6 4 16 0 22' fill='none' stroke='%230b251c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E">
+<script>(function(){var d=document.documentElement,l=null;try{l=new URLSearchParams(location.search).get("lang")}catch(e){}try{l=l||localStorage.getItem("menu-lang")}catch(e){}if(l==="en"){d.lang="en";d.dir="ltr"}})();</script>
+<link rel="preload" as="font" type="font/woff2" href="/assets/readex-pro-arabic.b5815b71c4.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/readex-pro-latin.7074eeb987.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/track.b26c09dff2.css">
+</head>
+<body class="track">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="ils" viewBox="0 0 20 16"><path d="M2 15V4.6A2.6 2.6 0 0 1 4.6 2h4.8A2.6 2.6 0 0 1 12 4.6v6.2M7 5.2v6.2A2.6 2.6 0 0 0 9.6 14h5.8a2.6 2.6 0 0 0 2.6-2.6V1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<header class="t-top">
+<div class="lang" role="group" aria-label="اللغة / Language"><button type="button" data-set-lang="ar" aria-pressed="true" lang="ar"><span aria-hidden="true">ع</span><span class="vh">العربية</span></button><button type="button" data-set-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="vh">English</span></button></div>
+<a class="t-brand" href="/"><span class="brand-text" dir="ltr">LOCO</span></a>
+<span class="t-spacer" aria-hidden="true"></span>
+</header>
+
+<main class="t-main" id="t-main" data-status="loading">
+<p class="t-kicker"><span class="when-ar" lang="ar">رقم طلبك</span><span class="when-en" lang="en">Your order number</span></p>
+<p class="t-number" id="t-number"><bdi dir="ltr">–</bdi></p>
+
+<section class="t-state" id="t-state" aria-live="polite" aria-atomic="true">
+<span class="t-icon" aria-hidden="true"><svg class="t-check" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 25.5l9 9L37.5 15"/></svg></span>
+<h1 class="t-headline" id="t-headline" tabindex="-1"><span class="when-ar" lang="ar">لحظة…</span><span class="when-en" lang="en">One moment…</span></h1>
+<p class="t-sub" id="t-sub"></p>
+<p class="t-eta" id="t-eta" hidden></p>
+<button type="button" class="btn t-seen" id="t-seen-btn" hidden><span class="when-ar" lang="ar">شاهدت التنبيه</span><span class="when-en" lang="en">I have seen it</span></button>
+</section>
+<p class="t-notice" id="t-notice" role="status" hidden></p>
+
+<ol class="t-steps" id="t-steps" aria-label="مراحل الطلب" data-l10n="aria-label" data-ar="مراحل الطلب" data-en="Order stages">
+<li data-step="confirmed"><span class="when-ar" lang="ar">استلمنا طلبك</span><span class="when-en" lang="en">Received</span></li>
+<li data-step="preparing"><span class="when-ar" lang="ar">قيد التحضير</span><span class="when-en" lang="en">Being prepared</span></li>
+<li data-step="ready"><span class="when-ar" lang="ar">جاهز</span><span class="when-en" lang="en">Ready</span></li>
+</ol>
+
+<p class="t-conn" id="t-conn" role="status" hidden><span class="when-ar" lang="ar">انقطع الاتصال. نعيد المحاولة، والحالة قد تكون أقدم مما تراه.</span><span class="when-en" lang="en">Connection lost. Retrying; what you see may be out of date.</span></p>
+
+<section class="t-items" id="t-items" hidden aria-labelledby="t-items-title">
+<h2 class="t-h2" id="t-items-title"><span class="when-ar" lang="ar">طلبك</span><span class="when-en" lang="en">Your order</span></h2>
+<p class="t-note" id="t-note" hidden></p>
+<ul class="t-lines" id="t-lines"></ul>
+<p class="t-sum" id="t-sum-row"><span><span class="when-ar" lang="ar">المجموع</span><span class="when-en" lang="en">Total</span></span><strong id="t-sum"></strong></p>
+<p class="t-fine" id="t-unpriced" hidden><span class="when-ar" lang="ar">المجموع بلا سعر الإضافات.</span><span class="when-en" lang="en">Total without extras.</span></p>
+</section>
+<dl class="t-facts" id="t-facts" hidden>
+<div><dt><span class="when-ar" lang="ar">الدفع</span><span class="when-en" lang="en">Payment</span></dt><dd id="t-paid"></dd></div>
+<div><dt><span class="when-ar" lang="ar">الاستلام</span><span class="when-en" lang="en">Pick-up</span></dt><dd><span class="when-ar" lang="ar">من الكاونتر</span><span class="when-en" lang="en">At the counter</span></dd></div>
+</dl>
+
+<section class="t-alert" id="t-alert">
+<button type="button" class="btn btn-ghost" id="t-alert-btn" aria-pressed="false"><span class="when-ar" lang="ar">فعّل التنبيهات والصوت</span><span class="when-en" lang="en">Turn on alerts and sound</span></button>
+<button type="button" class="btn btn-ghost" id="t-test-btn" hidden><span class="when-ar" lang="ar">جرّب النغمة</span><span class="when-en" lang="en">Test the sound</span></button>
+<p class="t-fine" id="t-sound-note" hidden></p>
+<p class="t-fine"><span class="when-ar" lang="ar">التحديث والتنبيه يصلان ما دامت هذه الصفحة مفتوحة أمامك. إن أغلقتها أو قفلت الهاتف فلن يصلك تنبيه: تابع الرقم عند الكاونتر. الصوت يتبع إعدادات هاتفك (الصامت يكتمه)، والاهتزاز يعمل على الهواتف التي تدعمه فقط.</span><span class="when-en" lang="en">Updates and the alert arrive while this page stays open in front of you. If you close it or lock the phone, no alert reaches you: watch for your number at the counter. Sound follows your phone's settings (silent mode mutes it), and vibration works only on phones that support it.</span></p>
+</section>
+
+<a class="btn btn-ghost t-back" href="/"><span class="when-ar" lang="ar">العودة إلى القائمة</span><span class="when-en" lang="en">Back to the menu</span></a>
+</main>
+
+<footer class="t-foot">
+<p><span class="when-ar" lang="ar">بواسطة نداء</span><span class="when-en" lang="en">Powered by Nidaa</span></p>
+<p class="t-concept"><span class="when-ar" lang="ar">اقتراح تصميم · غير رسمي</span><span class="when-en" lang="en">Design concept · unofficial</span></p>
+</footer>
+<script type="application/json" id="cfg">{"title":{"ar":"متابعة الطلب — LOCO","en":"Your order — LOCO"}}</script>
+<script src="/assets/track.88014b0e4f.js" defer></script>
+</body>
+</html>

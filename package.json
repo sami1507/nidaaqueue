@@ -1,0 +1,17 @@
+{
+  "name": "loco-orders-demo",
+  "version": "0.2.0",
+  "description": "Unofficial design concept: a drinks menu with picks, a staff screen and an order-ready call.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.mjs"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "engines": {
+    "node": ">=22.13 <23"
+  }
+}
