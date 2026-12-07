@@ -6,7 +6,8 @@
   "type": "module",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server/index.mjs"
+    "start": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "qrcode": "1.5.4"
