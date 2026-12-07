@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [orders]
+  pull_request:
+    branches: [orders]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Order rules, through the real HTTP layer
+        run: npm test
+      - name: No known vulnerabilities in what ships
+        run: npm audit --omit=dev
